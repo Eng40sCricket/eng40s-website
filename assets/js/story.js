@@ -11,7 +11,24 @@ document.addEventListener("DOMContentLoaded", function () {
     var params = new URLSearchParams(window.location.search);
     var storyId = params.get("id");
 
+    // Search metadata: each story has its own address (story.html?id=...)
+    function setNoIndex() {
+        var robots = document.createElement("meta");
+        robots.name = "robots";
+        robots.content = "noindex, follow";
+        document.head.appendChild(robots);
+    }
+    function setStoryMeta(story) {
+        var desc = document.querySelector('meta[name="description"]');
+        if (desc && story.summary) desc.setAttribute("content", story.summary);
+        var canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        canonical.href = "https://eng40scricket.co.uk/news/story.html?id=" + encodeURIComponent(story.id);
+        document.head.appendChild(canonical);
+    }
+
     if (!storyId) {
+        setNoIndex();
         document.getElementById("story-container").innerHTML = "<p>Article not found.</p>";
         return;
     }
@@ -22,13 +39,15 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(function (news) {
             var story = news.find(function (n) { return n.id === storyId; });
             if (!story) {
+                setNoIndex();
                 document.getElementById("story-container").innerHTML = "<p>Article not found.</p>";
                 document.getElementById("story-headline").textContent = "Article Not Found";
                 return;
             }
 
-            // Set the page title and hero
-            document.title = story.title + " - England Over 40s Cricket";
+            // Set the page title, description and canonical address for this story
+            document.title = story.title + " | England Over 40s Cricket";
+            setStoryMeta(story);
             document.getElementById("story-headline").textContent = story.title;
             var dateStr = new Date(story.date).toLocaleDateString("en-GB", {
                 day: "numeric", month: "long", year: "numeric"

@@ -1,0 +1,6 @@
+# England Over 40s Cricket
+User-agent: *
+Disallow: /tests/
+Disallow: /tools/
+
+Sitemap: https://eng40scricket.co.uk/sitemap.xml
