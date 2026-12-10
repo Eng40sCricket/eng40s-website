@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function storyUrl(id) {
-        return basePath + "/news/story.html?id=" + id;
+        return basePath + "/news/" + id + "/";
     }
 
     // --- Featured card HTML ---
